@@ -102,7 +102,7 @@ footer{text-align:center;color:#7f8ba3;padding:28px 16px}
     <input id="phone" placeholder="01XXXXXXXXX" inputmode="numeric">
 
     <button style="margin-top:18px" onclick="sendOrder()">📱 Order via WhatsApp</button>
-    <div class="note">নোট: নিচের JavaScript-এ YOUR_WHATSAPP_NUMBER-এর জায়গায় আপনার WhatsApp নম্বর বসাতে হবে।</div>
+    <div class="note">নোট: নিচের JavaScript-এ 8801956691271-এর জায়গায় আপনার WhatsApp নম্বর বসাতে হবে।</div>
   </section>
 </main>
 
@@ -128,9 +128,9 @@ function sendOrder(){
   const message =
 `NIBIRPRIME HUB Order%0A%0AProduct: ${product}%0APackage: ${pack}%0AGame UID: ${uid}%0AName: ${name}%0APhone: ${phone}`;
 
-  const whatsappNumber = 'YOUR_WHATSAPP_NUMBER';
-  if(whatsappNumber === 'YOUR_WHATSAPP_NUMBER'){
-    alert('প্রথমে index.html-এ YOUR_WHATSAPP_NUMBER-এর জায়গায় আপনার WhatsApp নম্বর দিন।');
+  const whatsappNumber = '8801956691271';
+  if(whatsappNumber === '8801956691271'){
+    alert('প্রথমে index.html-এ 8801956691271-এর জায়গায় আপনার WhatsApp নম্বর দিন।');
     return;
   }
   window.open('https://wa.me/' + whatsappNumber + '?text=' + message, '_blank');
