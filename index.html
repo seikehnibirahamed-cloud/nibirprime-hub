@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIBIRPRIME HUB Gaming Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#080b12;color:#fff}
+header{padding:22px 16px;text-align:center;background:linear-gradient(135deg,#111827,#0b1220)}
+h1{margin:0;color:#35e28a;font-size:28px}
+.sub{color:#aeb7c7;margin-top:7px}
+.container{max-width:650px;margin:auto;padding:18px}
+.card{background:#111722;border:1px solid #263044;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 8px 25px #0005}
+h2{margin-top:0}
+label{display:block;margin:13px 0 7px;color:#dce3ef}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #354158;background:#0b1019;color:#fff;font-size:15px}
+textarea{min-height:80px;resize:vertical}
+.price{font-size:22px;font-weight:bold;color:#35e28a;margin:10px 0}
+.pay{display:flex;gap:10px}
+.pay label{flex:1;border:1px solid #354158;border-radius:10px;padding:12px;text-align:center;cursor:pointer}
+.pay input{width:auto}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#22c55e;color:#06110a;font-weight:bold;font-size:17px;cursor:pointer}
+button:active{transform:scale(.98)}
+.note{font-size:13px;color:#9da8ba;line-height:1.5}
+.success{display:none;background:#0c2a1a;border:1px solid #1e8c52;padding:15px;border-radius:12px;margin-top:15px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎮 NIBIRPRIME HUB</h1>
+  <div class="sub">Gaming Store</div>
+</header>
+
+<div class="container">
+
+<div class="card">
+  <h2>🛒 Place Your Order</h2>
+
+  <label>Product</label>
+  <select id="product" onchange="updatePrice()">
+    <option value="Free Fire Diamonds">Free Fire Diamonds</option>
+    <option value="Weekly Membership">Weekly Membership</option>
+    <option value="Monthly Membership">Monthly Membership</option>
+    <option value="Custom Order">Custom Order</option>
+  </select>
+
+  <label>Amount / Package</label>
+  <input id="amount" placeholder="যেমন: 100 Diamonds">
+
+  <div class="price" id="price">Price: ৳0</div>
+
+  <label>আপনার Free Fire UID / Game ID</label>
+  <input id="uid" placeholder="Game UID লিখুন">
+
+  <label>আপনার নাম</label>
+  <input id="name" placeholder="নাম লিখুন">
+
+  <label>মোবাইল নম্বর</label>
+  <input id="phone" type="tel" placeholder="01XXXXXXXXX">
+
+  <label>📍 Delivery / Location</label>
+  <textarea id="location" placeholder="আপনার ঠিকানা / লোকেশন লিখুন"></textarea>
+
+  <button type="button" onclick="getLocation()">📍 Use My Current Location</button>
+
+  <label>Payment Method</label>
+  <div class="pay">
+    <label><input type="radio" name="pay" value="bKash" checked> bKash</label>
+    <label><input type="radio" name="pay" value="Nagad"> Nagad</label>
+  </div>
+
+  <label>Payment Transaction ID</label>
+  <input id="trx" placeholder="Payment করার পর TrxID লিখুন">
+
+  <p class="note">
+    Payment: bKash / Nagad<br>
+    Number: <b>01956691271</b><br>
+    তথ্যগুলো ঠিকভাবে দিয়ে নিচের Order বাটনে চাপুন।
+  </p>
+
+  <button type="button" onclick="orderNow()">🚀 GO NOW ORDER</button>
+
+  <div class="success" id="success">
+    ✅ Order information তৈরি হয়েছে। WhatsApp খুলে মেসেজটি পাঠিয়ে দিন।
+  </div>
+</div>
+
+</div>
+
+<script>
+function updatePrice(){
+  const p=document.getElementById("product").value;
+  document.getElementById("price").innerText =
+    p==="Custom Order" ? "Price: আলোচনা সাপেক্ষে" : "Price: Package অনুযায়ী";
+}
+
+function getLocation(){
+  if(!navigator.geolocation){
+    alert("এই browser location support করে না।");
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    pos=>{
+      const lat=pos.coords.latitude.toFixed(6);
+      const lon=pos.coords.longitude.toFixed(6);
+      document.getElementById("location").value =
+        `https://maps.google.com/?q=${lat},${lon}`;
+    },
+    ()=>alert("Location permission দিন অথবা নিজে location লিখুন।")
+  );
+}
+
+function orderNow(){
+  const product=document.getElementById("product").value;
+  const amount=document.getElementById("amount").value.trim();
+  const uid=document.getElementById("uid").value.trim();
+  const name=document.getElementById("name").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const location=document.getElementById("location").value.trim();
+  const trx=document.getElementById("trx").value.trim();
+  const pay=document.querySelector('input[name="pay"]:checked').value;
+
+  if(!amount || !uid || !name || !phone || !location || !trx){
+    alert("সব তথ্য পূরণ করুন।");
+    return;
+  }
+
+  const msg =
+`🎮 NIBIRPRIME HUB - NEW ORDER
+
+Product: ${product}
+Package/Amount: ${amount}
+UID: ${uid}
+Name: ${name}
+Phone: ${phone}
+Location: ${location}
+Payment: ${pay}
+TrxID: ${trx}`;
+
+  const whatsappNumber="8801956691271";
+  window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(msg),"_blank");
+  document.getElementById("success").style.display="block";
+}
+</script>
+
+</body>
+</html>
