@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIME TOUR</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f6f9;
+  color:#111827;
+}
+
+button,input,select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.header{
+  height:70px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  border-bottom:1px solid #ddd;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+
+.logo{
+  font-size:30px;
+  font-weight:900;
+  color:#07549b;
+}
+
+.wallet{
+  border:3px solid #333;
+  border-radius:30px;
+  padding:10px 20px;
+  font-weight:bold;
+  background:#fff;
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:25px 15px 100px;
+}
+
+.hero{
+  background:linear-gradient(135deg,#11144f,#29206c);
+  color:#fff;
+  padding:35px;
+  border-radius:35px;
+  margin-bottom:25px;
+}
+
+.hero h1{
+  font-size:40px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  font-size:18px;
+  opacity:.9;
+}
+
+.notice{
+  background:#fff5c9;
+  padding:18px;
+  border-radius:20px;
+  margin-bottom:20px;
+  font-size:17px;
+  line-height:1.5;
+}
+
+.tabs{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  margin-bottom:20px;
+}
+
+.tab{
+  border:0;
+  padding:13px 20px;
+  border-radius:25px;
+  background:#e8edf3;
+  white-space:nowrap;
+  font-weight:bold;
+}
+
+.tab.active{
+  background:#0866b3;
+  color:white;
+}
+
+.match{
+  background:white;
+  border-radius:25px;
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,.06);
+}
+
+.match-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+
+.match h2{
+  font-size:27px;
+}
+
+.status{
+  padding:10px 15px;
+  border-radius:15px;
+  background:#dcecff;
+  color:#07549b;
+  font-weight:bold;
+}
+
+.date{
+  margin:12px 0 20px;
+  color:#555;
+  font-size:17px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.stat{
+  border:1px solid #ddd;
+  border-radius:20px;
+  padding:15px 8px;
+  text-align:center;
+}
+
+.stat small{
+  display:block;
+  color:#666;
+  margin-bottom:5px;
+}
+
+.stat strong{
+  font-size:23px;
+  color:#07549b;
+}
+
+.joined{
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.progress{
+  height:9px;
+  background:#e5e7eb;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:18px;
+}
+
+.progress-bar{
+  height:100%;
+  background:#0870c4;
+  width:0%;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+}
+
+.btn{
+  flex:1;
+  border:2px solid #0870c4;
+  background:white;
+  color:#07549b;
+  border-radius:20px;
+  padding:14px;
+  font-weight:bold;
+}
+
+.btn.primary{
+  background:#0870c4;
+  color:white;
+}
+
+.btn.danger{
+  border-color:#dc2626;
+  color:#dc2626;
+}
+
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  border-top:1px solid #ddd;
+  height:75px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  z-index:60;
+}
+
+.nav-btn{
+  border:0;
+  background:white;
+  font-weight:bold;
+  color:#555;
+}
+
+.nav-btn.active{
+  color:#07549b;
+}
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+.profile-card{
+  background:white;
+  border-radius:25px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.input{
+  width:100%;
+  padding:14px;
+  border:1px solid #ccc;
+  border-radius:15px;
+  margin:8px 0 15px;
+  outline:none;
+}
+
+.input:focus{
+  border-color:#0870c4;
+}
+
+.admin-box{
+  background:#111827;
+  color:white;
+  padding:20px;
+  border-radius:25px;
+  margin-top:20px;
+}
+
+.admin-box h2{
+  margin-bottom:15px;
+}
+
+.admin-item{
+  background:#1f2937;
+  padding:15px;
+  border-radius:15px;
+  margin:10px 0;
+}
+
+.admin-buttons{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+
+.admin-buttons button{
+  flex:1;
+  padding:10px;
+  border:0;
+  border-radius:10px;
+}
+
+.empty{
+  background:white;
+  border-radius:20px;
+  padding:30px;
+  text-align:center;
+  color:#777;
+}
+
+.result{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:15px;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.modal-box{
+  background:white;
+  width:100%;
+  max-width:500px;
+  max-height:90vh;
+  overflow:auto;
+  border-radius:25px;
+  padding:25px;
+}
+
+.modal-box h2{
+  margin-bottom:15px;
+}
+
+.close{
+  float:right;
+  border:0;
+  background:#eee;
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  font-size:20px;
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:90px;
+  transform:translateX(-50%);
+  background:#111827;
+  color:white;
+  padding:14px 22px;
+  border-radius:15px;
+  display:none;
+  z-index:200;
+}
+
+.toast.show{
+  display:block;
+}
+
+@media(max-width:600px){
+  .hero h1{
+    font-size:32px;
+  }
+
+  .stats{
+    grid-template-columns:1fr 1fr 1fr;
+  }
+
+  .stat strong{
+    font-size:18px;
+  }
+
+  .actions{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">PRIME TOUR</div>
+  <div class="wallet">৳ <span id="walletBalance">0</span></div>
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+<section id="homePage" class="page active">
+
+  <div class="hero">
+    <h1>PRIME TOUR</h1>
+    <p>Free Fire Tournament • Fast Join • Fair Play</p>
+  </div>
+
+  <div class="notice">
+    📢 🔥 PRIME TOUR-এ স্বাগতম! ম্যাচ Join করতে আগে Wallet-এ টাকা Add করুন।
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="filterMatches('ALL',this)">All</button>
+    <button class="tab" onclick="filterMatches('BR Solo',this)">BR Solo</button>
+    <button class="tab" onclick="filterMatches('CS Headshot',this)">CS Headshot</button>
+    <button class="tab" onclick="filterMatches('Lone Wolf',this)">Lone Wolf</button>
+  </div>
+
+  <div id="matchList"></div>
+
+</section>
+
+<!-- MY MATCHES -->
+<section id="matchesPage" class="page">
+  <div class="profile-card">
+    <h2>🎮 MY MATCHES</h2>
+    <p style="margin-top:8px;color:#666">
+      আপনি যেসব ম্যাচে Join করেছেন সেগুলো এখানে দেখা যাবে।
+    </p>
+  </div>
+
+  <div id="myMatchList"></div>
+</section>
+
+<!-- RESULT -->
+<section id="resultPage" class="page">
+  <div class="profile-card">
+    <h2>🏆 RESULTS</h2>
+    <p style="margin-top:8px;color:#666">
+      Published tournament results
+    </p>
+  </div>
+
+  <div id="resultList"></div>
+</section>
+
+<!-- PROFILE -->
+<section id="profilePage" class="page">
+
+  <div class="profile-card">
+    <h2>👤 PROFILE</h2>
+
+    <label>Name</label>
+    <input id="profileName" class="input" placeholder="Your name">
+
+    <label>Free Fire UID</label>
+    <input id="profileUid" class="input" placeholder="Free Fire UID">
+
+    <button class="btn primary" onclick="saveProfile()">
+      SAVE PROFILE
+    </button>
+  </div>
+
+  <div class="profile-card">
+    <h2>💰 Wallet</h2>
+    <p style="font-size:25px;margin:15px 0">
+      ৳ <span id="profileWallet">0</span>
+    </p>
+
+    <button class="btn primary" onclick="openDeposit()">
+      💳 ADD MONEY
+    </button>
+
+    <button class="btn" style="margin-top:10px" onclick="openWithdraw()">
+      💸 WITHDRAW
+    </button>
+  </div>
+
+  <div class="admin-box">
+    <h2>🔐 Admin Panel</h2>
+
+    <input
+      id="adminPassword"
+      class="input"
+      type="password"
+      placeholder="Admin password"
+    >
+
+    <button class="btn primary" onclick="adminLogin()">
+      ADMIN LOGIN
+    </button>
+
+    <div id="adminPanel" style="display:none">
+
+      <hr style="margin:20px 0;border-color:#374151">
+
+      <h3>📢 Announcement</h3>
+      <input id="announcementText" class="input"
+        placeholder="Announcement লিখুন">
+
+      <button class="btn primary"
+        onclick="saveAnnouncement()">
+        SAVE ANNOUNCEMENT
+      </button>
+
+      <h3 style="margin-top:25px">🎮 Create Match</h3>
+
+      <input id="matchName" class="input"
+        placeholder="Match name">
+
+      <input id="matchType" class="input"
+        placeholder="Match type যেমন BR Solo">
+
+      <input id="matchDate" class="input"
+        type="datetime-local">
+
+      <input id="matchPrize" class="input"
+        type="number"
+        placeholder="Prize pool">
+
+      <input id="matchKill" class="input"
+        type="number"
+        placeholder="Per kill">
+
+      <input id="matchFee" class="input"
+        type="number"
+        placeholder="Entry fee">
+
+      <input id="matchSlots" class="input"
+        type="number"
+        placeholder="Total slots">
+
+      <button class="btn primary"
+        onclick="createMatch()">
+        CREATE MATCH
+      </button>
+
+      <div id="adminMatches" style="margin-top:20px"></div>
+
+      <h3 style="margin-top:25px">🏆 Publish Result</h3>
+
+      <input id="resultMatch" class="input"
+        placeholder="Match name">
+
+      <input id="resultWinner" class="input"
+        placeholder="Winner">
+
+      <input id="resultPrize" class="input"
+        type="number"
+        placeholder="Prize">
+
+      <button class="btn primary"
+        onclick="publishResult()">
+        PUBLISH RESULT
+      </button>
+
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+
+  <button class="nav-btn active"
+    onclick="showPage('homePage',this)">
+    🏠<br>HOME
+  </button>
+
+  <button class="nav-btn"
+    onclick="showPage('matchesPage',this)">
+    🎮<br>MY MATCHES
+  </button>
+
+  <button class="nav-btn"
+    onclick="showPage('resultPage',this)">
+    🏆<br>RESULT
+  </button>
+
+  <button class="nav-btn"
+    onclick="showPage('profilePage',this)">
+    👤<br>PROFILE
+  </button>
+
+</nav>
+
+<!-- JOIN MODAL -->
+<div id="joinModal" class="modal">
+  <div class="modal-box">
+
+    <button class="close" onclick="closeModal('joinModal')">
+      ×
+    </button>
+
+    <h2>🎮 Join Match</h2>
+
+    <input id="joinName" class="input"
+      placeholder="Player name">
+
+    <input id="joinUid" class="input"
+      placeholder="Free Fire UID">
+
+    <button class="btn primary"
+      onclick="confirmJoin()">
+      CONFIRM JOIN
+    </button>
+
+  </div>
+</div>
+
+<!-- ROOM MODAL -->
+<div id="roomModal" class="modal">
+  <div class="modal-box">
+
+    <button class="close" onclick="closeModal('roomModal')">
+      ×
+    </button>
+
+    <h2>🔐 Room Information</h2>
+
+    <div id="roomInfo"
+      style="margin:20px 0;line-height:2;font-size:18px">
+    </div>
+
+  </div>
+</div>
+
+<!-- PRIZE MODAL -->
+<div id="prizeModal" class="modal">
+  <div class="modal-box">
+
+    <button class="close" onclick="closeModal('prizeModal')">
+      ×
+    </button>
+
+    <h2>🏆 Prize Information</h2>
+
+    <div id="prizeInfo"
+      style="margin:20px 0;line-height:2;font-size:18px">
+    </div>
+
+  </div>
+</div>
+
+<!-- DEPOSIT MODAL -->
+<div id="depositModal" class="modal">
+  <div class="modal-box">
+
+    <button class="close" onclick="closeModal('depositModal')">
+      ×
+    </button>
+
+    <h2>💳 Deposit</h2>
+
+    <input id="depositAmount"
+      class="input"
+      type="number"
+      placeholder="Amount">
+
+    <select id="depositMethod" class="input">
+      <option value="bKash">bKash</option>
+      <option value="Nagad">Nagad</option>
+    </select>
+
+    <input id="depositTrx"
+      class="input"
+      placeholder="Transaction ID">
+
+    <button class="btn primary"
+      onclick="submitDeposit()">
+      SUBMIT DEPOSIT
+    </button>
+
+  </div>
+</div>
+
+<!-- WITHDRAW MODAL -->
+<div id="withdrawModal" class="modal">
+  <div class="modal-box">
+
+    <button class="close" onclick="closeModal('withdrawModal')">
+      ×
+    </button>
+
+    <h2>💸 Withdraw</h2>
+
+    <input id="withdrawAmount"
+      class="input"
+      type="number"
+      placeholder="Amount">
+
+    <select id="withdrawMethod" class="input">
+      <option value="bKash">bKash</option>
+      <option value="Nagad">Nagad</option>
+    </select>
+
+    <input id="withdrawNumber"
+      class="input"
+      placeholder="bKash/Nagad Number">
+
+    <button class="btn primary"
+      onclick="submitWithdraw()">
+      SUBMIT WITHDRAW
+    </button>
+
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+"use strict";
+
+/* =========================
+   DATA
+========================= */
+
+var defaultData = {
+  wallet: 0,
+
+  profile: {
+    name: "",
+    uid: ""
+  },
+
+  announcement:
+    "📢 🔥 PRIME TOUR-এ স্বাগতম! ম্যাচ Join করতে আগে Wallet-এ টাকা Add করুন।",
+
+  matches: [
+    {
+      id: 1,
+      name: "BR Solo",
+      type: "BR Solo",
+      date: "2026-08-15T14:00",
+      prize: 300,
+      kill: 7,
+      fee: 10,
+      slots: 48,
+      joined: 0,
+      roomId: "",
+      roomPassword: ""
+    },
+
+    {
+      id: 2,
+      name: "CS Headshot",
+      type: "CS Headshot",
+      date: "2026-08-16T16:00",
+      prize: 500,
+      kill: 10,
+      fee: 20,
+      slots: 24,
+      joined: 0,
+      roomId: "",
+      roomPassword: ""
+    },
+
+    {
+      id: 3,
+      name: "Lone Wolf",
+      type: "Lone Wolf",
+      date: "2026-08-17T18:00",
+      prize: 200,
+      kill: 5,
+      fee: 10,
+      slots: 12,
+      joined: 0,
+      roomId: "",
+      roomPassword: ""
+    }
+  ],
+
+  myMatches: [],
+
+  results: [],
+
+  deposits: [],
+
+  withdrawals: []
+};
+
+var data = loadData();
+
+var selectedMatchId = null;
+
+var currentFilter = "ALL";
+
+
+/* =========================
+   STORAGE
+========================= */
+
+function loadData(){
+
+  var saved = localStorage.getItem("primeTourData");
+
+  if(saved){
+
+    try{
+      return JSON.parse(saved);
+    }catch(error){
+      return cloneData();
+    }
+
+  }
+
+  return cloneData();
+}
+
+
+function cloneData(){
+
+  return JSON.parse(JSON.stringify(defaultData));
+
+}
+
+
+function saveData(){
+
+  localStorage.setItem(
+    "primeTourData",
+    JSON.stringify(data)
+  );
+
+}
+
+
+/* =========================
+   HELPERS
+========================= */
+
+function money(value){
+
+  return "৳" + Number(value || 0);
+
+}
+
+
+function showToast(message){
+
+  var toast = document.getElementById("toast");
+
+  toast.textContent = message;
+
+  toast.classList.add("show");
+
+  setTimeout(function(){
+
+    toast.classList.remove("show");
+
+  },2500);
+
+}
+
+
+function escapeHTML(value){
+
+  var div = document.createElement("div");
+
+  div.textContent = String(value || "");
+
+  return div.innerHTML;
+
+}
+
+
+/* =========================
+   PAGE
+========================= */
+
+function showPage(pageId,button){
+
+  var pages = document.querySelectorAll(".page");
+
+  for(var i = 0; i < pages.length; i++){
+
+    pages[i].classList.remove("active");
+
+  }
+
+  var page = document.getElementById(pageId);
+
+  if(page){
+    page.classList.add("active");
+  }
+
+  var navs = document.querySelectorAll(".nav-btn");
+
+  for(var j = 0; j < navs.length; j++){
+
+    navs[j].classList.remove("active");
+
+  }
+
+  if(button){
+    button.classList.add("active");
+  }
+
+  if(pageId === "matchesPage"){
+    renderMyMatches();
+  }
+
+  if(pageId === "resultPage"){
+    renderResults();
+  }
+
+}
+
+
+/* =========================
+   MATCHES
+========================= */
+
+function filterMatches(type,button){
+
+  currentFilter = type;
+
+  var tabs = document.querySelectorAll(".tab");
+
+  for(var i = 0; i < tabs.length; i++){
+
+    tabs[i].classList.remove("active");
+
+  }
+
+  if(button){
+    button.classList.add("active");
+  }
+
+  renderMatches();
+
+}
+
+
+function renderMatches(){
+
+  var list = document.getElementById("matchList");
+
+  list.innerHTML = "";
+
+  var filtered = data.matches.filter(function(match){
+
+    if(currentFilter === "ALL"){
+      return true;
+    }
+
+    return match.type === currentFilter;
+
+  });
+
+  if(filtered.length === 0){
+
+    list.innerHTML =
+      '<div class="empty">কোনো ম্যাচ পাওয়া যায়নি।</div>';
+
+    return;
+  }
+
+  for(var i = 0; i < filtered.length; i++){
+
+    list.appendChild(createMatchCard(filtered[i]));
+
+  }
+
+}
+
+
+function createMatchCard(match){
+
+  var card = document.createElement("div");
+
+  card.className = "match";
+
+  var percent =
+    match.slots > 0
+    ? Math.min(100,(match.joined / match.slots) * 100)
+    : 0;
+
+  var dateText = formatDate(match.date);
+
+  var full =
+    match.joined >= match.slots;
+
+  card.innerHTML =
+
+    '<div class="match-top">' +
+
+      '<h2>' +
+      escapeHTML(match.name) +
+      '</h2>' +
+
+      '<span class="status">' +
+      (full ? "FULL" : "UPCOMING") +
+      '</span>' +
+
+    '</div>' +
+
+    '<div class="date">' +
+      escapeHTML(dateText) +
+    '</div>' +
+
+    '<div class="stats">' +
+
+      '<div class="stat">' +
+        '<small>PRIZE POOL</small>' +
+        '<strong>' +
+        money(match.prize) +
+        '</strong>' +
+      '</div>' +
+
+      '<div class="stat">' +
+        '<small>PER KILL</small>' +
+        '<strong>' +
+        money(match.kill) +
+        '</strong>' +
+      '</div>' +
+
+      '<div class="stat">' +
+        '<small>ENTRY FEE</small>' +
+        '<strong>' +
+        money(match.fee) +
+        '</strong>' +
+      '</div>' +
+
+    '</div>' +
+
+    '<div class="joined">' +
+      '👤 ' +
+      match.joined +
+      '/' +
+      match.slots +
+      ' joined' +
+    '</div>' +
+
+    '<div class="progress">' +
+      '<div class="progress-bar" style="width:' +
+      percent +
+      '%"></div>' +
+    '</div>' +
+
+    '<div class="actions">' +
+
+      '<button class="btn primary" ' +
+      'onclick="openJoin(' +
+      match.id +
+      ')">' +
+      'JOIN NOW' +
+      '</button>' +
+
+      '<button class="btn" ' +
+      'onclick="openRoom(' +
+      match.id +
+      ')">' +
+      'ROOM ID' +
+      '</button>' +
+
+      '<button class="btn" ' +
+      'onclick="openPrize(' +
+      match.id +
+      ')">' +
+      'PRIZE' +
+      '</button>' +
+
+    '</div>';
+
+  return card;
+
+}
+
+
+function formatDate(date){
+
+  if(!date){
+    return "Date not set";
+  }
+
+  var d = new Date(date);
+
+  if(isNaN(d.getTime())){
+    return date;
+  }
+
+  var day = String(d.getDate()).padStart(2,"0");
+
+  var month = String(d.getMonth()+1).padStart(2,"0");
+
+  var year = d.getFullYear();
+
+  var hours = d.getHours();
+
+  var minutes = String(d.getMinutes()).padStart(2,"0");
+
+  var ampm = hours >= 12 ? "PM" : "AM";
+
+  hours = hours % 12;
+
+  if(hours === 0){
+    hours = 12;
+  }
+
+  return (
+    year +
+    "-" +
+    month +
+    "-" +
+    day +
+    " • " +
+    String(hours).padStart(2,"0") +
+    ":" +
+    minutes +
+    " " +
+    ampm
+  );
+
+}
+
+
+/* =========================
+   JOIN
+========================= */
+
+function openJoin(id){
+
+  var match = data.matches.find(function(item){
+
+    return item.id === id;
+
+  });
+
+  if(!match){
+    return;
+  }
+
+  if(match.joined >= match.slots){
+
+    showToast("এই ম্যাচের সব slot পূর্ণ!");
+
+    return;
+  }
+
+  if(Number(data.wallet) < Number(match.fee)){
+
+    showToast(
+      "Wallet-এ পর্যাপ্ত টাকা নেই। আগে Deposit করুন।"
+    );
+
+    return;
+  }
+
+  selectedMatchId = id;
+
+  document.getElementById("joinModal")
+    .classList.add("show");
+
+}
+
+
+function confirmJoin(){
+
+  var name =
+    document.getElementById("joinName").value.trim();
+
+  var uid =
+    document.getElementById("joinUid").value.trim();
+
+  if(!name || !uid){
+
+    showToast("Name এবং UID দিন।");
+
+    return;
+  }
+
+  var match = data.matches.find(function(item){
+
+    return item.id === selectedMatchId;
+
+  });
+
+  if(!match){
+
+    showToast("Match পাওয়া যায়নি।");
+
+    return;
+  }
+
+  if(match.joined >= match.slots){
+
+    showToast("সব slot পূর্ণ।");
+
+    closeModal("joinModal");
+
+    return;
+  }
+
+  if(Number(data.wallet) < Number(match.fee)){
+
+    showToast("Wallet balance কম।");
+
+    closeModal("joinModal");
+
+    return;
+  }
+
+  data.wallet =
+    Number(data.wallet) -
+    Number(match.fee);
+
+  match.joined++;
+
+  data.myMatches.push({
+
+    id: Date.now(),
+
+    matchId: match.id,
+
+    matchName: match.name,
+
+    name: name,
+
+    uid: uid,
+
+    fee: match.fee,
+
+    joinedAt: new Date().toISOString()
+
+  });
+
+  saveData();
+
+  updateWallet();
+
+  renderMatches();
+
+  renderMyMatches();
+
+  closeModal("joinModal");
+
+  document.getElementById("joinName").value = "";
+
+  document.getElementById("joinUid").value = "";
+
+  showToast("Match successfully joined! 🎮");
+
+}
+
+
+/* =========================
+   ROOM
+========================= */
+
+function openRoom(id){
+
+  var match = data.matches.find(function(item){
+
+    return item.id === id;
+
+  });
+
+  if(!match){
+    return;
+  }
+
+  var info = document.getElementById("roomInfo");
+
+  if(!match.roomId){
+
+    info.innerH
