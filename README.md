@@ -1,2 +1,2 @@
 # nibirprime-hub
-NIBIRPRIME HUB Gaming Store
+Prime Gaming Store
